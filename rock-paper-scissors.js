@@ -48,7 +48,16 @@ function playround(humanChoice,computerChoice){
     return console.log(`Your score is ${humanScore} and computer score is ${++computerScore}.`); 
   }
 }
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-let game = playround(humanSelection,computerSelection);
-console.log(game);
+let totalHuman = 0;
+let totalComputer = 0;
+for (let i = 0; i < 5;i++){
+  playround(getHumanChoice(),getComputerChoice());
+  totalHuman += humanScore;
+  totalComputer += computerScore;
+}
+if (totalHuman > totalComputer) {
+  console.log("You win the game!");
+}
+else {
+  console.log("You Lose the game!");
+}
