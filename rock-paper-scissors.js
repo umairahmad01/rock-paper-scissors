@@ -11,53 +11,74 @@ function getComputerChoice() {
   }
 }
 
-function getHumanChoice() {
-  const humanChoice = prompt("Pick either Rock, Paper or Scissors :");
-  return humanChoice;
-}
-
 let humanScore = 0;
 let computerScore =0;
 function playround(humanChoice,computerChoice){
   if (humanChoice === computerChoice) {
-    return "Tie , try agiain!";
+    return "try again!";
   }
   else if (humanChoice == "Rock" && computerChoice === "Scissors") {
-    console.log("You win! Rock beats Scissors");
-    return console.log(`Your score is ${++humanScore} and computer score is ${computerScore}.`); 
+    ++humanScore;
+    return "win"; 
   }
   else if (humanChoice == "Rock" && computerChoice === "Paper") {
-    console.log( "You lose! Paper beats Rock");
-    return console.log(`Your score is ${humanScore} and computer score is ${++computerScore}.`); 
+    ++computerScore; 
+    return "lose";  
   }
 
   else if (humanChoice == "Scissors" && computerChoice === "Rock") {
-    console.log("You lose! Rock beats Scissors");
-    return console.log(`Your score is ${humanScore} and computer score is ${++computerScore}.`); 
+    ++computerScore; 
+    return "lose"; 
   }
   else if (humanChoice == "Scissors" && computerChoice === "Paper") {
-    console.log("You win! Scissors beats Paper");
-    return console.log(`Your score is ${++humanScore} and computer score is ${computerScore}.`); 
+    ++humanScore;
+    return "win"; 
   }
   else if (humanChoice == "Paper" && computerChoice === "Rock") {
-    console.log("You win! Paper beats Rock");
-    return console.log(`Your score is ${++humanScore} and computer score is ${computerScore}.`); 
+    ++humanScore;
+    return "win"; 
   }
   else {
-    console.log("You lose! Scissors beats Paper");
-    return console.log(`Your score is ${humanScore} and computer score is ${++computerScore}.`); 
+    ++computerScore; 
+    return "lose"; 
   }
 }
-let totalHuman = 0;
-let totalComputer = 0;
-for (let i = 0; i < 5;i++){
-  playround(getHumanChoice(),getComputerChoice());
-  totalHuman += humanScore;
-  totalComputer += computerScore;
-}
-if (totalHuman > totalComputer) {
-  console.log("You win the game!");
-}
-else {
-  console.log("You Lose the game!");
-}
+let circle = document.querySelector("body");
+let div = document.createElement("div");
+let container = document.querySelector(".rock");
+container.addEventListener("click",() => {
+  const result = playround("Rock",getComputerChoice());
+  if (result == "try again!") return div.textContent = "Tie ,Try again";
+  if ( result == "win") {
+    div.textContent = `You Win! User Score: ${humanScore}  Computer Score: ${computerScore}`;
+  }
+  else {
+    div.textContent = `You Lose! User Score: ${humanScore}  Computer Score: ${computerScore}`;
+  }
+
+});
+
+let container2 = document.querySelector(".paper");
+container2.addEventListener("click",() => {
+  const result = playround("Paper",getComputerChoice());
+  if (result == "try again!") return div.textContent = "Tie ,Try again";
+  if ( result == "win") {
+    div.textContent = `You Win! User Score: ${humanScore}  Computer Score: ${computerScore}`;
+  }
+  else {
+    div.textContent = `You Lose! User Score: ${humanScore}  Computer Score: ${computerScore}`;
+  }
+});
+
+let container3 = document.querySelector(".scissors");
+container3.addEventListener("click",() => {
+  const result = playround("Scissors",getComputerChoice());
+  if (result == "try again!") return div.textContent = "Tie ,Try again";
+  if ( result == "win") {
+    div.textContent = `You Win! User Score: ${humanScore}  Computer Score: ${computerScore}`;
+  }
+  else {
+    div.textContent = `You Lose! User Score: ${humanScore}  Computer Score: ${computerScore}`;
+  }
+});
+circle.appendChild(div);
